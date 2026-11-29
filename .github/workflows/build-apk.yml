@@ -33,6 +33,7 @@ jobs:
           if [ ! -d android ]; then npx cap add android; fi
           grep -q "android.permission.VIBRATE" android/app/src/main/AndroidManifest.xml || \
             sed -i 's#</application>#</application>\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
+          if [ -f icons.zip ]; then unzip -o icons.zip -d android/app/src/main/res; fi
           npx cap sync android
 
       - name: Build debug APK
