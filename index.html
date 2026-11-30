@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#0e2a2b">
-<title>ورد - سكينة لقلبك</title>
+<title>وِرْد - سكينة لقلبك</title>
 <style>
 :root{--bg:#0e2a2b;--bg2:#143a3b;--card:#1a4546;--ink:#f3ecd9;--dim:#9fb8b0;--brass:#d4a64a;--done:#2c6b57;--wood1:#c98a4b;--wood2:#7a4423}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -195,22 +195,59 @@ nav button.on{-webkit-text-stroke:.6px currentColor}
 #set .box{left:12px;right:12px;width:auto;max-width:none}
 #cols{flex:1;justify-content:space-between}
 #cols b{width:24px;height:24px}
+
+/* ستة تابات + المواقيت + إعدادات الأذان */
+nav button{font-size:13.5px;padding:12px 1px}
+nav .ind{width:calc(100%/6)}
+.nx{background:linear-gradient(160deg,var(--card),#0f3536);border:1px solid #d4a64a66;border-radius:18px;text-align:center;padding:14px 10px;margin:4px 0 12px;box-shadow:0 0 18px #d4a64a22}
+.nx span{color:var(--dim);font-weight:800;font-size:14px}
+.nx b{display:block;font-size:42px;color:var(--brass);font-weight:900;line-height:1.5}
+.cd{font-family:system-ui,sans-serif;font-size:30px;font-weight:900;direction:ltr;letter-spacing:2px;margin-bottom:2px}
+.pr{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:12px;padding:13px 16px;margin-bottom:8px;font-size:19px;font-weight:800;border-right:4px solid transparent;transition:.3s}
+.pr b{font-weight:900}
+.pr.on{border-right-color:var(--brass);box-shadow:0 0 12px #d4a64a44;background:#1f5050}
+.pr.on b{color:var(--brass)}
+.lc{color:var(--dim);font-size:13px;text-align:center;margin:10px 0 2px;font-weight:800}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 78px);transform:translate(-50%,10px);max-width:88vw;background:#0b2425;border:1px solid var(--brass);color:var(--ink);padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;z-index:90;font-weight:800;font-size:14px;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#set .box{max-height:calc(100dvh - 86px);overflow-y:auto}
+#set .row{border-bottom:1px solid #2a5656}
+#set .row.col{border-bottom:1px solid #2a5656}
+#set .row:last-of-type{border-bottom:0}
+#set .row.stk{flex-direction:column;align-items:stretch;gap:8px}
+.vr{display:flex;gap:8px;align-items:center}
+.seg{display:flex;gap:6px;flex:1}
+.seg b{flex:1;text-align:center;padding:7px 3px;border:1px solid #2f6060;border-radius:10px;font-size:13px;font-weight:800;transition:.2s}
+.seg b.on{background:var(--brass);color:#1a2a20;border-color:var(--brass);font-weight:900}
+.pv{width:34px;height:34px;border-radius:50%;border:1px solid var(--brass);color:var(--brass);display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+#msel{background:#0b2223;color:var(--ink);border:1px solid #2f6060;border-radius:10px;padding:8px;font:inherit;font-size:14px;font-weight:800;width:100%}
+.locb{color:var(--brass);font-weight:900}
+
+/* رقم الآية داخل دايرة */
+.av{display:inline-flex;align-items:center;justify-content:center;width:1.75em;height:1.75em;margin:0 .3em;border:1.5px solid var(--brass);border-radius:50%;font-family:system-ui,sans-serif;font-size:.6em;font-weight:900;line-height:1;color:var(--brass);vertical-align:middle;-webkit-text-stroke:0;box-shadow:0 0 6px #d4a64a44}
 </style>
 </head>
 <body>
 <div id="intro" onclick="introSkip()"><div class="glow"></div><canvas id="dust"></canvas>
-<div id="il"><div class="tbox"><svg class="rose" viewBox="-100 -100 200 200"><g fill="none" stroke="#d4a64a" stroke-width="1"><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(0)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(30)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(60)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(90)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(120)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(150)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(180)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(210)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(240)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(270)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(300)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(330)"/><circle r="90" stroke-dasharray="2 5"/><circle r="30"/></g></svg><div id="ttl2">وَرْد</div></div><svg class="orn" viewBox="0 0 220 20"><g fill="none" stroke="#d4a64a" stroke-width="1.2"><path d="M8 10H84M136 10H212"/><path d="M84 10q10-9 20 0t0 0M116 10q10-9 20 0" opacity=".0"/><path d="M110 2L118 10L110 18L102 10Z" fill="#d4a64a"/><circle cx="90" cy="10" r="2.5" fill="#d4a64a"/><circle cx="130" cy="10" r="2.5" fill="#d4a64a"/><path d="M8 10c10-8 20-8 30 0s20 8 30 0" opacity=".6"/><path d="M212 10c-10-8-20-8-30 0s-20 8-30 0" opacity=".6"/></g></svg><div class="ln" id="tg2">سكينة لقلبك</div><div class="ln l" id="l1"></div><div class="ln l" id="l2"></div><div id="cr">Developed by <b>Hossam Emad</b></div></div><div id="skp">المس للتخطي</div></div>
-<header><div><div class="logo"><svg class="hr" viewBox="-100 -100 200 200"><g fill="none" stroke="#d4a64a" stroke-width="3"><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(0)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(30)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(60)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(90)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(120)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(150)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(180)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(210)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(240)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(270)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(300)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(330)"/><circle r="90" stroke-dasharray="4 9"/><circle r="30"/></g></svg><h1 id="ttl">وَرْد</h1></div><div class="tag">سكينة لقلبك</div></div><button id="gear" onclick="openS()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
+<div id="il"><div class="tbox"><svg class="rose" viewBox="-100 -100 200 200"><g fill="none" stroke="#d4a64a" stroke-width="1"><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(0)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(30)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(60)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(90)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(120)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(150)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(180)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(210)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(240)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(270)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(300)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(330)"/><circle r="90" stroke-dasharray="2 5"/><circle r="30"/></g></svg><div id="ttl2">وِرْد</div></div><svg class="orn" viewBox="0 0 220 20"><g fill="none" stroke="#d4a64a" stroke-width="1.2"><path d="M8 10H84M136 10H212"/><path d="M84 10q10-9 20 0t0 0M116 10q10-9 20 0" opacity=".0"/><path d="M110 2L118 10L110 18L102 10Z" fill="#d4a64a"/><circle cx="90" cy="10" r="2.5" fill="#d4a64a"/><circle cx="130" cy="10" r="2.5" fill="#d4a64a"/><path d="M8 10c10-8 20-8 30 0s20 8 30 0" opacity=".6"/><path d="M212 10c-10-8-20-8-30 0s-20 8-30 0" opacity=".6"/></g></svg><div class="ln" id="tg2">سكينة لقلبك</div><div class="ln l" id="l1"></div><div class="ln l" id="l2"></div><div id="cr">Developed by <b>Hossam Emad</b></div></div><div id="skp">المس للتخطي</div></div>
+<header><div><div class="logo"><svg class="hr" viewBox="-100 -100 200 200"><g fill="none" stroke="#d4a64a" stroke-width="3"><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(0)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(30)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(60)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(90)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(120)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(150)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(180)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(210)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(240)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(270)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(300)"/><ellipse cx="0" cy="-50" rx="16" ry="46" transform="rotate(330)"/><circle r="90" stroke-dasharray="4 9"/><circle r="30"/></g></svg><h1 id="ttl">وِرْد</h1></div><div class="tag">سكينة لقلبك</div></div><button id="gear" onclick="openS()" aria-label="الإعدادات"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></header>
 <div id="ded" onclick="openF()"><span>♡</span> ادعُ لوالدي بالرحمة والمغفرة، واقرأ له الفاتحة</div>
 <div id="set" onclick="closeS()"><div class="box" onclick="event.stopPropagation()"><h2>الإعدادات</h2>
 <div class="row" onclick="togVib()"><span>الاهتزاز</span><i class="tgl" id="vsw"></i></div>
-<div class="row col"><span>لون السبحة</span><div id="cols"></div></div><button onclick="closeS()">تمّ</button></div></div>
+<div class="row col"><span>لون السبحة</span><div id="cols"></div></div>
+<div class="row" onclick="togAdhan()"><span>تنبيه الأذان</span><i class="tgl" id="asw"></i></div>
+<div class="row stk"><span>صوت الأذان</span><div class="vr"><div class="seg" id="vseg"></div><b class="pv" id="pvb" onclick="prev()">▶</b></div></div>
+<div class="row stk"><span>طريقة حساب المواقيت</span><select id="msel" onchange="setM(this.value)"></select></div>
+<div class="row stk"><span>حساب العصر</span><div class="seg" id="aseg"></div></div>
+<div class="row" onclick="getLoc()"><span>الموقع بالـGPS</span><span class="locb" id="locs">تحديد</span></div>
+<button onclick="closeS()">تمّ</button></div></div>
 <div id="fat" onclick="closeF()"><h2>سورة الفاتحة</h2>
 <p>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ ۝ الرَّحْمَٰنِ الرَّحِيمِ ۝ مَالِكِ يَوْمِ الدِّينِ ۝ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ۝ اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ ۝ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ</p>
 <div class="du" id="du"></div>
 <div class="cr2">Developed by <b>Hossam Emad</b></div><button>تمّ</button></div>
 <main id="main"></main>
 <nav id="nav"></nav>
+<div id="toast"></div>
 <script>
 var M="اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ";
 var E="اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ";
@@ -258,13 +295,15 @@ var DATA={
   ["أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ",10]
  ]}
 };
-var TABS=[["sabah","الصباح"],["masaa","المساء"],["salah","بعد الصلاة"],["sbha","السبحة"],["faraj","الفرج"]];
+var TABS=[["sabah","الصباح"],["masaa","المساء"],["salah","بعد الصلاة"],["mawa","المواقيت"],["sbha","السبحة"],["faraj","الفرج"]];
 var cur="sabah",vibOn=true,S={};
 function ld(){try{S=JSON.parse(localStorage.getItem("adhkar")||"{}")}catch(e){S={}}
  var d=new Date().toDateString();if(S.day!==d){S={day:d}}
  try{vibOn=localStorage.getItem("vib")!=="0"}catch(e){}}
 function sv(){try{localStorage.setItem("adhkar",JSON.stringify(S))}catch(e){}}
-function vb(n){if(vibOn&&navigator.vibrate)try{navigator.vibrate(n)}catch(e){}}
+function vb(n){if(!vibOn)return;try{var C=window.Capacitor,H=C&&C.Plugins&&C.Plugins.Haptics;
+ if(H){var a=Array.isArray(n)?n:[n],t=0;a.forEach(function(d,i){if(i%2===0){setTimeout(function(){try{var r=H.vibrate({duration:Math.max(d,25)});if(r&&r.catch)r.catch(function(){})}catch(e){}},t)}t+=d});return}
+ if(navigator.vibrate)navigator.vibrate(n)}catch(e){}}
 function togVib(){vibOn=!vibOn;try{localStorage.setItem("vib",vibOn?"1":"0")}catch(e){}vbBtn();vb(30)}
 function vbBtn(){document.getElementById("vib").textContent="الاهتزاز: "+(vibOn?"يعمل":"متوقف")}
 function nav(){var N=document.getElementById("nav");
@@ -277,10 +316,11 @@ function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦�
 function render(){
  document.getElementById("main").classList.toggle("sb",cur==="sbha");
  if(cur==="sbha")return tasbeeh();
+ if(cur==="mawa")return mawaView();
  var D=DATA[cur],src=D.same?DATA[D.same]:D,ev=cur==="masaa";
  var h='<div class="sub">'+D.sub+' — دوس على الذكر عشان تعدّه</div>';
  src.items.forEach(function(it,i){
-  var t=it[0];if(typeof t==="object")t=ev?t.e:t.m;
+  var t=it[0];if(typeof t==="object")t=ev?t.e:t.m;t=ayah(t);
   var key=cur+i,left=it[1]-(S[key]||0),dn=left<=0;
   h+='<div class="z'+(dn?" d":"")+'" onclick="hit(\''+key+'\','+it[1]+')"><p class="t">'+t+'</p><div class="f"><span>'+(it[1]>1?"التكرار: "+ar(it[1])+" مرة":"مرة واحدة")+'</span><span class="c">'+(dn?"✓ تمّ":ar(left))+'</span></div></div>'});
  h+='<button class="rs" onclick="rst()">إعادة العدّ من الأول</button>';
@@ -329,6 +369,100 @@ function openS(){vbBtn();drawC();document.getElementById("set").classList.add("o
 function closeS(){document.getElementById("set").classList.remove("on")}
 function vbBtn(){var e=document.getElementById("vsw");if(e)e.classList.toggle("on",vibOn)}
 applyC();
+/* ===== مواقيت الصلاة والأذان ===== */
+var P={lat:30.0444,lon:31.2357,hasLoc:false,asked:false,method:"egypt",asr:1,adhan:false,voice:"mishary"};
+try{var _p=JSON.parse(localStorage.getItem("ward_p"));if(_p)for(var _k in _p)P[_k]=_p[_k]}catch(e){}
+if(P.voice==="idris")P.voice="basit";
+function savP(){try{localStorage.setItem("ward_p",JSON.stringify(P))}catch(e){}}
+var METH={egypt:[19.5,17.5],mwl:[18,17],makkah:[18.5,0,90],isna:[15,15],karachi:[18,18]};
+var MNAME={egypt:"الهيئة المصرية العامة للمساحة",mwl:"رابطة العالم الإسلامي",makkah:"أم القرى (مكة)",isna:"أمريكا الشمالية",karachi:"جامعة العلوم الإسلامية - كراتشي"};
+var PN={fajr:"الفجر",sunrise:"الشروق",dhuhr:"الظهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+var PK=["fajr","dhuhr","asr","maghrib","isha"];
+function plug(n){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins[n]}
+var _tt;function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("on");clearTimeout(_tt);_tt=setTimeout(function(){e.classList.remove("on")},3200)}
+var RAD=Math.PI/180;
+function sn(x){return Math.sin(x*RAD)}function cs(x){return Math.cos(x*RAD)}function tn(x){return Math.tan(x*RAD)}
+function asn(x){return Math.asin(x)/RAD}function acs(x){return Math.acos(x)/RAD}function at2(y,x){return Math.atan2(y,x)/RAD}function acot(x){return Math.atan(1/x)/RAD}
+function fa(a){a=a%360;return a<0?a+360:a}function fh(h){h=h%24;return h<0?h+24:h}
+function julian(y,m,d){if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5}
+function sunPos(j){var D=j-2451545,g=fa(357.529+0.98560028*D),q=fa(280.459+0.98564736*D),L=fa(q+1.915*sn(g)+0.02*sn(2*g)),e=23.439-0.00000036*D,RA=at2(cs(e)*sn(L),cs(L))/15;return{dec:asn(sn(e)*sn(L)),eq:q/15-fh(RA)}}
+function times(dt){var lat=P.lat,lng=P.lon,tz=-dt.getTimezoneOffset()/60,jd=julian(dt.getFullYear(),dt.getMonth()+1,dt.getDate())-lng/360,mm=METH[P.method]||METH.egypt;
+ function mid(t){return fh(12-sunPos(jd+t).eq)}
+ function ang(a,t,ccw){var d=sunPos(jd+t).dec,x=(-sn(a)-sn(d)*sn(lat))/(cs(d)*cs(lat));x=Math.max(-1,Math.min(1,x));var h=acs(x)/15;return mid(t)+(ccw?-h:h)}
+ function asr(f,t){var d=sunPos(jd+t).dec;return ang(-acot(f+tn(Math.abs(lat-d))),t,0)}
+ var h={fajr:ang(mm[0],5/24,1),sunrise:ang(0.833,6/24,1),dhuhr:mid(0.5),asr:asr(P.asr,13/24),maghrib:ang(0.833,18/24,0)};
+ h.isha=mm[2]?h.maghrib+mm[2]/60:ang(mm[1],18/24,0);
+ var base=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()).getTime(),off=tz-lng/15,o={};
+ for(var k in h)o[k]=base+Math.round((h[k]+off)*60)*60000;
+ return o}
+function pname(k,d){return k==="dhuhr"&&d.getDay()===5?"الجمعة":PN[k]}
+function ft(ms){var d=new Date(ms),h=d.getHours(),m=d.getMinutes(),s=h<12?"ص":"م";h=h%12||12;return ar(h)+":"+ar(("0"+m).slice(-2))+" "+s}
+function nextP(){var now=Date.now();for(var d=0;d<2;d++){var day=new Date();day.setDate(day.getDate()+d);var t=times(day);for(var i=0;i<5;i++){if(t[PK[i]]>now)return{k:PK[i],at:t[PK[i]],day:day}}}return null}
+var _lastK=null;
+function mawaView(){var now=new Date(),t=times(now),nx=nextP(),h="";_lastK=nx&&nx.k;
+ h+='<div class="nx"><span>الصلاة القادمة</span><b>'+(nx?pname(nx.k,nx.day):"")+'</b><div class="cd" id="cd"></div><span>الساعة '+(nx?ft(nx.at):"")+'</span></div>';
+ ["fajr","sunrise","dhuhr","asr","maghrib","isha"].forEach(function(k){var on=nx&&nx.day.getDate()===now.getDate()&&nx.k===k;h+='<div class="pr'+(on?" on":"")+'"><span>'+pname(k,now)+'</span><b>'+ft(t[k])+'</b></div>'});
+ h+='<div class="lc">'+(P.hasLoc?"موقعك بالـGPS":"موقع افتراضي (القاهرة)")+' · '+ar(P.lat.toFixed(2)).replace(".","٫")+'° ، '+ar(P.lon.toFixed(2)).replace(".","٫")+'°</div><button class="rs" onclick="getLoc()">حدّد موقعي بالـGPS</button>';
+ document.getElementById("main").innerHTML=h;tick();
+ if(!P.hasLoc&&!P.asked){P.asked=true;savP();setTimeout(function(){getLoc()},500)}}
+function tick(){var e=document.getElementById("cd");if(!e)return;var nx=nextP();if(!nx)return;
+ if(_lastK&&nx.k!==_lastK&&cur==="mawa"){mawaView();return}
+ var s=Math.max(0,Math.floor((nx.at-Date.now())/1000)),hh=Math.floor(s/3600),mi=Math.floor(s%3600/60),ss=s%60;
+ function z(n){return ar(("0"+n).slice(-2))}e.textContent=z(hh)+":"+z(mi)+":"+z(ss)}
+setInterval(tick,1000);
+async function getLoc(silent){
+ if(!silent)toast("بحدد موقعك...");
+ try{var G=plug("Geolocation"),pos;
+  if(G){var pm=await G.checkPermissions();
+   if(pm.location!=="granted"&&pm.coarseLocation!=="granted"){if(silent)return;pm=await G.requestPermissions()}
+   pos=await G.getCurrentPosition({enableHighAccuracy:false,timeout:20000})}
+  else{pos=await new Promise(function(res,rej){navigator.geolocation.getCurrentPosition(res,rej,{timeout:20000})})}
+  P.lat=pos.coords.latitude;P.lon=pos.coords.longitude;P.hasLoc=true;savP();
+  if(!silent)toast("تم تحديد موقعك ✓");
+  if(cur==="mawa")mawaView();drawAdhanUI();schedAdhan()
+ }catch(e){if(!silent)toast("معرفتش أحدد الموقع - اتأكد إن الـGPS شغال وإن الإذن مسموح")}}
+async function ensureNotif(){var L=plug("LocalNotifications");
+ if(!L){toast("التنبيهات بتشتغل في التطبيق المثبّت على الموبايل");return false}
+ try{var p=await L.checkPermissions();if(p.display!=="granted")p=await L.requestPermissions();
+  if(p.display!=="granted"){toast("اسمح بالإشعارات من إعدادات الموبايل");return false}
+  try{var x=await L.checkExactNotificationSetting();if(x.exact_alarm!=="granted"){toast("فعّل 'المنبهات والتذكيرات' للتطبيق");await L.changeExactNotificationSetting()}}catch(e){}
+  return true}catch(e){toast("حصل خطأ في إذن الإشعارات");return false}}
+async function mkChannels(L){var defs=[["adhan_mishary_v1","أذان - مشاري راشد","mishary.mp3"],["adhan_basit_v1","أذان - عبد الباسط عبد الصمد","basit.mp3"],["adhan_plain_v1","تنبيه مواقيت الصلاة",null]];
+ for(var i=0;i<defs.length;i++){var c={id:defs[i][0],name:defs[i][1],description:"تنبيهات مواقيت الصلاة",importance:5,visibility:1,vibration:true};if(defs[i][2])c.sound=defs[i][2];try{await L.createChannel(c)}catch(e){}}}
+async function schedAdhan(){var L=plug("LocalNotifications");if(!L)return;
+ try{var pend=await L.getPending();if(pend.notifications&&pend.notifications.length)await L.cancel({notifications:pend.notifications.map(function(n){return{id:n.id}})});
+  if(!P.adhan)return;await mkChannels(L);
+  var ch="adhan_"+P.voice+"_v1",file=P.voice==="plain"?null:P.voice+".mp3",arr=[],id=100,now=Date.now();
+  for(var d=0;d<7;d++){var day=new Date();day.setDate(day.getDate()+d);var t=times(day);
+   PK.forEach(function(k){if(t[k]>now){var n={id:id++,title:"حان موعد صلاة "+pname(k,day),body:"حيّ على الصلاة",channelId:ch,smallIcon:"ic_stat_adhan",iconColor:"#D4A64A",schedule:{at:new Date(t[k]),allowWhileIdle:true}};if(file)n.sound=file;arr.push(n)}})}
+  if(arr.length)await L.schedule({notifications:arr})
+ }catch(e){}}
+function togAdhan(){
+ if(!P.adhan){ensureNotif().then(function(ok){if(ok){P.adhan=true;savP();drawAdhanUI();schedAdhan();toast("اتفعّل تنبيه الأذان")}})}
+ else{P.adhan=false;savP();drawAdhanUI();schedAdhan();toast("اتقفل تنبيه الأذان")}}
+function stopPv(){if(_au){_au.pause();_au=null}var b=document.getElementById("pvb");if(b)b.textContent="▶"}
+function setV(v){P.voice=v;savP();stopPv();drawAdhanUI();schedAdhan()}
+function setM(v){P.method=v;savP();if(cur==="mawa")mawaView();schedAdhan()}
+function setA(n){P.asr=n;savP();drawAdhanUI();if(cur==="mawa")mawaView();schedAdhan()}
+var _au=null;
+function prev(){var b=document.getElementById("pvb");if(_au){stopPv();return}
+ if(P.voice==="plain"){toast("ده إشعار عادي بصوت الموبايل");return}
+ _au=new Audio("audio/"+P.voice+".mp3");b.textContent="■";
+ _au.onended=function(){stopPv()};_au.onerror=function(){stopPv();toast("ملف صوت الأذان مش مضاف للتطبيق")};
+ var r=_au.play();if(r&&r.catch)r.catch(function(){})}
+function drawAdhanUI(){var e=document.getElementById("asw");if(!e)return;e.classList.toggle("on",!!P.adhan);
+ var VS=[["mishary","مشاري راشد"],["basit","عبد الباسط"],["plain","إشعار عادي"]],h="";
+ VS.forEach(function(v){h+='<b class="'+(P.voice===v[0]?"on":"")+'" onclick="setV(\''+v[0]+'\')">'+v[1]+'</b>'});document.getElementById("vseg").innerHTML=h;
+ var a="";[[1,"شافعي / جمهور"],[2,"حنفي"]].forEach(function(v){a+='<b class="'+(P.asr===v[0]?"on":"")+'" onclick="setA('+v[0]+')">'+v[1]+'</b>'});document.getElementById("aseg").innerHTML=a;
+ var m="";for(var k in MNAME)m+='<option value="'+k+'"'+(P.method===k?" selected":"")+'>'+MNAME[k]+'</option>';document.getElementById("msel").innerHTML=m;
+ document.getElementById("locs").textContent=P.hasLoc?"✓ متحدد - تحديث":"تحديد"}
+function openS(){vbBtn();drawC();drawAdhanUI();document.getElementById("set").classList.add("on")}
+function closeS(){stopPv();document.getElementById("set").classList.remove("on")}
+drawAdhanUI();
+if(P.hasLoc)getLoc(true);
+setTimeout(schedAdhan,2500);
+function ayah(t){if(t.indexOf("\u06DD")<0)return t;return t.split(/\s*\u06DD\s*/).filter(function(x){return x.trim()}).map(function(x,i){return x+' <span class="av">'+ar(i+1)+'</span>'}).join(' ')}
+(function(){var fp=document.querySelector("#fat p");if(fp)fp.innerHTML=ayah(fp.textContent)})();
 /* cinematic intro */
 (function(){
 var I=document.getElementById("intro"),skip=false,cv=document.getElementById("dust"),cx=cv.getContext("2d"),P=[],alive=true;
