@@ -22,18 +22,30 @@ jobs:
 
       - name: Prepare web folder
         run: |
-          mkdir -p www
+          mkdir -p www/audio
           cp index.html www/index.html
+          for n in mishary basit; do
+            if [ -f "$n.mp3" ]; then cp "$n.mp3" "www/audio/$n.mp3"; else echo "تنبيه: الملف $n.mp3 مش موجود"; fi
+          done
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          npm install @capacitor/haptics@^6.0.0 @capacitor/geolocation@^6.0.0 @capacitor/local-notifications@^6.0.0
 
       - name: Add Android platform
         run: |
           if [ ! -d android ]; then npx cap add android; fi
-          grep -q "android.permission.VIBRATE" android/app/src/main/AndroidManifest.xml || \
-            sed -i 's#</application>#</application>\n    <uses-permission android:name="android.permission.VIBRATE" />#' android/app/src/main/AndroidManifest.xml
+          MF=android/app/src/main/AndroidManifest.xml
+          for p in VIBRATE POST_NOTIFICATIONS SCHEDULE_EXACT_ALARM ACCESS_COARSE_LOCATION ACCESS_FINE_LOCATION; do
+            grep -q "android.permission.$p" $MF || sed -i "s#</application>#</application>\n    <uses-permission android:name=\"android.permission.$p\" />#" $MF
+          done
           if [ -f icons.zip ]; then unzip -o icons.zip -d android/app/src/main/res; fi
+          mkdir -p android/app/src/main/res/raw
+          for n in mishary basit; do
+            if [ -f "$n.mp3" ]; then cp "$n.mp3" "android/app/src/main/res/raw/$n.mp3"; fi
+          done
+          sed -i 's#>ورد<#>وِرْد<#g' android/app/src/main/res/values/strings.xml
           npx cap sync android
 
       - name: Build debug APK
